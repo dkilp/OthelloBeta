@@ -33,7 +33,7 @@ public class OthelloEngine {
 		placeTile(4, 3, State.BLACK);
 		
 		System.out.println("******************************");
-		System.out.println("******** OTHELLO BETA ********");
+		System.out.println("******** NEW GAME ********");
 		System.out.println("******************************\n\n");
 		
 		

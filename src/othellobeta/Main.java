@@ -1,8 +1,37 @@
 package othellobeta;
 
+import dataset.WtbExtractor;
+
+import java.io.File;
+import java.util.Scanner;
+
 public class Main {
 	
 	public static void main(String[] args) {
+		
+		System.out.println("******************************");
+		System.out.println("******** OTHELLO BETA ********");
+		System.out.println("******************************\n");
+
+		System.out.println("What would you like to do?");
+		System.out.println("1. Generate a new dataset");
+		System.out.println("2. Play a game");
+		
+		System.out.print("\nEnter your response: ");
+		
+		Scanner scanner = new Scanner(System.in);
+		
+		int response = scanner.nextInt();
+		
+		if (response == 1) {
+			handleDatasetInput(scanner);
+		} else if (response == 2) {
+			handleGameInput(scanner);
+		}
+		
+	}
+
+	private static void handleGameInput(Scanner scanner) {
 		
 		OthelloEngine engine = new OthelloEngine();
 		
@@ -20,6 +49,14 @@ public class Main {
 			engine.printBoard();
 			
 		}
+		
+	}
+
+	private static void handleDatasetInput(Scanner scanner) {
+		
+		WtbExtractor extractor = new WtbExtractor(new File("WTH_2026.wtb"));
+		
+		extractor.next();
 		
 	}
 
