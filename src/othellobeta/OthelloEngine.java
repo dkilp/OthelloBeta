@@ -18,8 +18,16 @@ public class OthelloEngine {
 		this.reset();
 		
 	}
+	
+	public long getBlackTiles() {
+		return blackTiles;
+	}
+	
+	public long getWhiteTiles( ) {
+		return whiteTiles;
+	}
 
-	private void reset() {
+	public void reset() {
 		
 		this.move = 1;
 		this.turn = State.BLACK;
@@ -32,9 +40,9 @@ public class OthelloEngine {
 		placeTile(4, 4, State.WHITE);
 		placeTile(4, 3, State.BLACK);
 		
-		System.out.println("******************************");
-		System.out.println("******** NEW GAME ********");
-		System.out.println("******************************\n\n");
+		//System.out.println("******************************");
+		//System.out.println("********** NEW GAME **********");
+		//System.out.println("******************************\n\n");
 		
 		
 	}
@@ -152,7 +160,7 @@ public class OthelloEngine {
 		if (direction > 3) {
             return tiles << DIRECTIONS[direction % 4] & MASKS[direction];
         } else {
-            return tiles >> DIRECTIONS[direction] & MASKS[direction];
+            return tiles >>> DIRECTIONS[direction] & MASKS[direction];
         }
 		
 	}

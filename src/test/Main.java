@@ -1,6 +1,7 @@
-package othellobeta;
+package test;
 
 import dataset.WtbExtractor;
+import othellobeta.OthelloEngine;
 
 import java.io.File;
 import java.util.Scanner;
@@ -54,9 +55,9 @@ public class Main {
 
 	private static void handleDatasetInput(Scanner scanner) {
 		
-		WtbExtractor extractor = new WtbExtractor(new File("WTH_2026.wtb"));
+		WtbExtractor extractor = new WtbExtractor(new File("WTH_2026.wtb"), "dataset.jsonl");
 		
-		extractor.next();
+		extractor.writeToOutFile();
 		
 	}
 
